@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>your kitchen co. | Corporate Dining Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode"> <div id="app">
+        <header class="brand-header">
+            <div class="brand-logo-container">
+                <h1 class="brand-main-title">your kitchen co<span class="brand-dot">.</span></h1>
+                <div class="brand-divider"></div>
+                <p class="brand-sub-title">POWERED BY <span class="csg-highlight">✖</span>CSG FOODS</p>
+            </div>
+            <div>
+                <div class="menu-pill-badge">CRAFTED FOR CORPORATE EXCELLENCE</div>
+            </div>
+        </header>
+
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-links-left">
+                    <button onclick="showPage('welcome')" id="nav-link-welcome" class="nav-btn active">Home</button>
+                    <button onclick="showPage('home')" id="nav-link-home" class="nav-btn">Main Menu</button>
+                    <button onclick="showPage('menu')" id="nav-link-menu" class="nav-btn">8 Week Cycle</button>
+                    <button onclick="showPage('about')" id="nav-link-about" class="nav-btn">Our Story</button>
+                </div>
+                
+                <div class="nav-search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search classics or daily cycles..." class="search-input" onkeyup="searchFood(this.value)">
+                </div>
+
+                <div class="nav-links-right">
+                    <button onclick="toggleThemeMode()" class="theme-toggle-btn" id="theme-btn" title="Toggle Appearance Profile">🌓 Mode</button>
+                    <button onclick="showPage('cart')" id="nav-link-cart" class="nav-btn cart-btn">
+                        Basket <span id="cart-count" class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div id="welcome-page" class="page">
+            <section class="hero-showcase-section">
+                <div class="hero-headline-box">
+                    <h2 class="hero-main-title">Fueling Minds, Elevating Workdays.</h2>
+                    <p class="hero-tagline-text">Welcome to your ultimate corporate culinary portal. Enjoy permanent artisanal staples or discover your scheduled day-by-day gastronomic rotation matrix.</p>
+                </div>
+                <div class="hero-cta-split">
+                    <div class="cta-card permanent-cta" onclick="showPage('home')">
+                        <div class="cta-icon-node">🍽️</div>
+                        <h3>The Main Menu</h3>
+                        <p>Explore permanent à la carte favorites available every operational day. Salads, wraps, burgers, and gourmet sides.</p>
+                        <span class="cta-link-arrow">Browse Staples →</span>
+                    </div>
+                    <div class="cta-card cycle-cta" onclick="showPage('menu')">
+                        <div class="cta-icon-node">📅</div>
+                        <h3>The 8 Week Cycle</h3>
+                        <p>Check what our world-class test kitchens are rotating today. Main courses, curries, and healthy fuel blocks.</p>
+                        <span class="cta-link-arrow">View Daily Rotation →</span>
+                    </div>
+                </div>
+                <div class="highlights-strip-grid">
+                    <div class="strip-node">🏢 <strong>Desk Delivery</strong> Directly to your corporate floor</div>
+                    <div class="strip-node">🌱 <strong>Wellness Minded</strong> Low-GI & Vegan dedicated options</div>
+                    <div class="strip-node">🔒 <strong>Secured via PayFast</strong> Fully seamless instant API checkouts</div>
+                </div>
+            </section>
+        </div>
+
+        <div id="home-page" class="page" style="display: none;">
+            <section class="menu-section">
+                <div class="section-header-banner">
+                    <h2 class="section-title">🍽️ Permanent À La Carte Menu Favorites</h2>
+                    <p class="section-subtitle-text">Standard corporate culinary staples available every day.</p>
+                </div>
+
+                <div class="category-tabs-wrapper">
+                    <div class="category-tabs standard-tabs">
+                        <button class="category-tab std-tab active" onclick="filterStandardCategory('all')">All Classics</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-salad')">Deli Salads</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-poke')">Poke Bowls</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-stir')">Stir-Fry Bar</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-pasta')">Ciao Italy Pasta</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-wrap')">Low-GI Wraps</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-sandwich')">Gourmet Sandwiches</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-hotdog')">Hot Dog Saloon</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-burger')">Burgers</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-fitness')">Fitness Fuel</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-soups')">Winter Soups</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-ramen')">Ramen Bowls</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-vegan')">Vegan Kitchen</button>
+                        <button class="category-tab std-tab" onclick="filterStandardCategory('std-sides')">Sauces & Sides</button>
+                    </div>
+                </div>
+
+                <div id="standard-items-grid" class="menu-grid"></div>
+            </section>
+        </div>
+
+        <div id="menu-page" class="page" style="display: none;">
+            <section class="menu-section">
+                <div class="section-header-banner">
+                    <h2 class="section-title">📅 Rotating Culinary Cycle Menu Matrix</h2>
+                    <p class="section-subtitle-text">Dynamic options scheduled by rotation weeks and target days.</p>
+                </div>
+                
+                <div class="menu-controls-toolbar">
+                    <div class="control-box">
+                        <label class="control-label">Operational Week Cycle</label>
+                        <select id="week-cycle-select" class="filter-select" onchange="changeActiveWeek(this.value)">
+                            <option value="1">Week 1 (Current Rotation)</option>
+                            <option value="2">Week 2 (Upcoming Rotation)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-box">
+                        <label class="control-label">Sort Pricing Structures</label>
+                        <select id="sort-select" class="filter-select" onchange="applyFiltersAndSort()">
+                            <option value="recommended">Recommended</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="day-filter-wrapper">
+                    <div class="menu-divider-label">条 Filter Daily Cycle</div>
+                    <div class="category-tabs day-tabs">
+                        <button class="category-tab day-tab active" onclick="filterDay('all')">Full Week View</button>
+                        <button class="category-tab day-tab" onclick="filterDay('Monday')">Monday</button>
+                        <button class="category-tab day-tab" onclick="filterDay('Tuesday')">Tuesday</button>
+                        <button class="category-tab day-tab" onclick="filterDay('Wednesday')">Wednesday</button>
+                        <button class="category-tab day-tab" onclick="filterDay('Thursday')">Thursday</button>
+                        <button class="category-tab day-tab" onclick="filterDay('Friday')">Friday</button>
+                    </div>
+                </div>
+
+                <div class="category-tabs-wrapper">
+                    <div class="menu-divider-label">🍽️ Culinary Cycle Categories</div>
+                    <div class="category-tabs cycle-tabs">
+                        <button class="category-tab cycle-cat-tab active" onclick="filterCycleCategory('all')">All Grid Pillars</button>
+                        <button class="category-tab cycle-cat-tab" onclick="filterCycleCategory('cycle-main')">Main Meal</button>
+                        <button class="category-tab cycle-cat-tab" onclick="filterCycleCategory('cycle-veg')">Vegetarian Meal</button>
+                        <button class="category-tab cycle-cat-tab" onclick="filterCycleCategory('cycle-healthy')">Healthy Meal</button>
+                        <button class="category-tab cycle-cat-tab" onclick="filterCycleCategory('cycle-curry')">Curry Of The Day</button>
+                        <button class="category-tab cycle-cat-tab" onclick="filterCycleCategory('cycle-sandwich')">Gourmet Sandwich</button>
+                    </div>
+                </div>
+
+                <div id="cycle-items-grid" class="menu-grid"></div>
+            </section>
+        </div>
+
+        <div id="about-page" class="page" style="display: none;">
+            <section class="about-brand-section">
+                <div class="section-header-banner">
+                    <h2 class="section-title">✨ Our Culinary DNA</h2>
+                    <p class="section-subtitle-text">Where nutritional complexity meets flawless corporate logistics management.</p>
+                </div>
+                <div class="about-editorial-block">
+                    <p>At <strong>your kitchen co.</strong>, powered alongside the culinary powerhouses at <strong>✖CSG FOODS</strong>, we believe workplace nourishment should be an inspired, deeply integrated experience rather than a routine intermission.</p>
+                    <blockquote>
+                        "We challenge corporate dining conventions daily, matching high-output teams with high-performance ingredients."
+                    </blockquote>
+                    <p>Every operational module—from our extensive permanent <em>À La Carte</em> baseline menu to our comprehensive, meticulously rotated <em>8-Week Cycle Matrix</em>—is forged under tight quality control standards using only first-grade ingredients, sustainable logistics, and custom macros built to maintain focus all afternoon.</p>
+                </div>
+            </section>
+        </div>
+
+        <div id="cart-page" class="page" style="display: none;">
+            <section class="cart-container-split">
+                <div class="cart-items-column">
+                    <h2 class="section-title">Your Selected Basket Items</h2>
+                    <div id="cart-items" class="cart-items"></div>
+                </div>
+                <div class="cart-summary-column">
+                    <h2 class="section-title">Summary Details</h2>
+                    <div class="summary-card">
+                        <div class="summary-row"><span>Subtotal</span><span id="subtotal-val">R0.00</span></div>
+                        <div class="summary-row"><span>Logistics Delivery Fee</span><span id="delivery-val">R35.00</span></div>
+                        <hr class="summary-divider">
+                        <div class="summary-row total-row"><span>Total</span><span id="cart-total">R0.00</span></div>
+                        <button onclick="showPage('checkout')" class="checkout-btn" id="checkout-btn" disabled>Proceed to Secure Checkout</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="checkout-page" class="page" style="display: none;">
+            <section class="checkout-grid">
+                <div class="checkout-form-wrapper">
+                    <h2 class="section-title">1. Delivery Destination</h2>
+                    <form id="checkout-form" onsubmit="handleCheckout(event)">
+                        <div class="form-group">
+                            <label>Corporate Suite / Desk / Block Floor Address</label>
+                            <input type="text" id="checkout-address" placeholder="e.g., Block C, Floor 2, Desk G12" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>City Zone</label><input type="text" value="Johannesburg" required></div>
+                            <div class="form-group"><label>Postal Code</label><input type="text" placeholder="2000" maxlength="4" required></div>
+                        </div>
+
+                        <h2 class="section-title">2. Secure Payment Gateway Terminal</h2>
+                        <div class="payment-gateway-box">
+                            <div class="gateway-header">
+                                🔒 Secure 256-Bit PayFast Encryption Engine Active
+                            </div>
+                            <div class="form-group">
+                                <label>Name on Credit/Cheque Card</label>
+                                <input type="text" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Card Number Matrix</label>
+                                <input type="text" placeholder="4520 •••• •••• ••••" maxlength="19" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Expiry Date</label><input type="text" placeholder="MM/YY" maxlength="5" required></div>
+                                <div class="form-group"><label>CVV Card Code</label><input type="password" placeholder="•••" maxlength="3" required></div>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-order-btn" id="submit-order-btn">Authorize & Process Corporate Order</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <div id="toast" class="toast" style="display: none;"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
